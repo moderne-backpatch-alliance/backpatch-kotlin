@@ -54,7 +54,7 @@ kotlin-for-gradle-plugins-compilation = "2.4.20"
 intellij-asm = "9.6.1"
 intellij-kotlinx-coroutines = "1.10.2-intellij-1" # Should be synchronized with 'kotlinx-coroutines'
 diff-utils = "4.12"
-opentelemetry-api = "1.41.0"
+opentelemetry-api = "1.69.1"
 auto-value-annotations = "1.11.0" # Used in opentelemetry-api
 fastutil = "8.5.14-jb1"
 rwmutex-idea = "0.0.10"
@@ -203,6 +203,7 @@ intellij-asm = { module = "org.jetbrains.intellij.deps:asm-all", version.ref = "
 diff-utils = { module = "io.github.java-diff-utils:java-diff-utils", version.ref = "diff-utils" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 opentelemetry-api = { module = "io.opentelemetry:opentelemetry-api", version.ref = "opentelemetry-api" }
+opentelemetry-common = { module = "io.opentelemetry:opentelemetry-common", version.ref = "opentelemetry-api" }
 bytebuddy = { module = "net.bytebuddy:byte-buddy", version.ref = "bytebuddy" }
 auto-value-annotations = { module = "com.google.auto.value:auto-value-annotations", version.ref = "auto-value-annotations" }
 

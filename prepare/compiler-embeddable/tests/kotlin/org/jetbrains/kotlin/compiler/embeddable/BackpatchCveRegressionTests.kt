@@ -16,6 +16,7 @@ import java.io.ObjectStreamClass
 import java.lang.management.ManagementFactory
 import java.lang.reflect.InvocationTargetException
 import java.net.URLClassLoader
+import java.util.Properties
 
 class BackpatchCveRegressionTests {
 
@@ -40,6 +41,7 @@ class BackpatchCveRegressionTests {
             val getMethod = multimapClass.getMethod("get", Any::class.java).apply { isAccessible = true }
 
             val multimap = createMethod.invoke(null)
+            // Insert enough colliding values under one key to trigger hash-flooding fallback
             for (i in 0 until 512) {
                 putMethod.invoke(multimap, "k", CollidingComparable(i))
             }
@@ -94,6 +96,7 @@ class BackpatchCveRegressionTests {
             val wrapper = wrapperClass.getConstructor(safeDecompIface).newInstance(safeDecompressor)
             val decompress = wrapperClass.getMethod("decompress", ByteArray::class.java)
 
+            // 5-byte payload whose 4-byte LE header claims 1 GiB decompressed output
             val payload = byteArrayOf(0x00, 0x00, 0x00, 0x40, 0x00)
             val ex = assertThrows(InvocationTargetException::class.java) {
                 decompress.invoke(wrapper, payload)
@@ -102,6 +105,40 @@ class BackpatchCveRegressionTests {
                 "org.jetbrains.kotlin.net.jpountz.lz4.LZ4Exception",
                 ex.targetException.javaClass.name,
                 "Expected LZ4Exception instead of allocating 1 GiB, got: ${ex.targetException}"
+            )
+        }
+    }
+
+    @Test
+    fun testCve2026118259OpenTelemetryApiUpdated() {
+        withCompilerClassLoader { cl ->
+            val stream = cl.getResourceAsStream("org/jetbrains/kotlin/io/opentelemetry/api/version.properties")
+            assertNotNull(stream, "Expected shaded OpenTelemetry version.properties")
+            val props = Properties().apply { stream!!.use { load(it) } }
+            assertEquals("1.69.1", props.getProperty("sdk.version"))
+        }
+    }
+
+    @Test
+    fun testCve20247254ProtobufRecursionLimitEnforced() {
+        withCompilerClassLoader { cl ->
+            val cisClass = cl.loadClass("org.jetbrains.kotlin.protobuf.CodedInputStream")
+            val newInstance = cisClass.getMethod("newInstance", ByteArray::class.java)
+            val skipMessage = cisClass.getMethod("skipMessage")
+
+            // 200 nested start-group tags (field 1, wire type 3 => 0x0B)
+            val nestedGroups = ByteArray(200) { 0x0B }
+            val cis = newInstance.invoke(null, nestedGroups)
+            val ex = assertThrows(InvocationTargetException::class.java) {
+                skipMessage.invoke(cis)
+            }
+            assertEquals(
+                "org.jetbrains.kotlin.protobuf.InvalidProtocolBufferException",
+                ex.targetException.javaClass.name
+            )
+            assertTrue(
+                ex.targetException.message?.contains("nesting", ignoreCase = true) == true,
+                "Expected recursion/nesting limit error, got: ${ex.targetException.message}"
             )
         }
     }
