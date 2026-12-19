@@ -1,6 +1,7 @@
 package org.jetbrains.kotlin.compiler.embeddable
 
 import com.sun.management.ThreadMXBean
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -13,6 +14,7 @@ import java.io.ObjectInputStream
 import java.io.ObjectOutputStream
 import java.io.ObjectStreamClass
 import java.lang.management.ManagementFactory
+import java.lang.reflect.InvocationTargetException
 import java.net.URLClassLoader
 
 class BackpatchCveRegressionTests {
@@ -77,6 +79,30 @@ class BackpatchCveRegressionTests {
             assertThrows(IOException::class.java) { claimsHugeSize.readObject() }
             val allocated = threads.getThreadAllocatedBytes(Thread.currentThread().id) - before
             assertTrue(allocated < 16 * 1024 * 1024, "Reading a set of one element allocated $allocated bytes")
+        }
+    }
+
+    @Test
+    fun testCve2026106453Lz4DecompressorWithLengthRejectsBogusHeader() {
+        withCompilerClassLoader { cl ->
+            val factoryClass = cl.loadClass("org.jetbrains.kotlin.net.jpountz.lz4.LZ4Factory")
+            val safeInstance = factoryClass.getMethod("safeInstance").invoke(null)
+            val safeDecompressor = factoryClass.getMethod("safeDecompressor").invoke(safeInstance)
+
+            val safeDecompIface = cl.loadClass("org.jetbrains.kotlin.net.jpountz.lz4.LZ4SafeDecompressor")
+            val wrapperClass = cl.loadClass("org.jetbrains.kotlin.net.jpountz.lz4.LZ4DecompressorWithLength")
+            val wrapper = wrapperClass.getConstructor(safeDecompIface).newInstance(safeDecompressor)
+            val decompress = wrapperClass.getMethod("decompress", ByteArray::class.java)
+
+            val payload = byteArrayOf(0x00, 0x00, 0x00, 0x40, 0x00)
+            val ex = assertThrows(InvocationTargetException::class.java) {
+                decompress.invoke(wrapper, payload)
+            }
+            assertEquals(
+                "org.jetbrains.kotlin.net.jpountz.lz4.LZ4Exception",
+                ex.targetException.javaClass.name,
+                "Expected LZ4Exception instead of allocating 1 GiB, got: ${ex.targetException}"
+            )
         }
     }
 }
