@@ -36,4 +36,5 @@ optInToObsoleteDescriptorBasedAPI()
 
 tasks.withType<KotlinJvmCompile>().configureEach {
     compilerOptions.freeCompilerArgs.add("-Xconsistent-data-class-copy-visibility")
+    compilerOptions.freeCompilerArgs.add("-Xjspecify-annotations=ignore")
 }
