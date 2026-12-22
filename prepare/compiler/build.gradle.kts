@@ -209,7 +209,7 @@ dependencies {
 
     fatJarContents(commonDependency("javax.inject"))
     fatJarContents(commonDependency("org.fusesource.jansi", "jansi"))
-    fatJarContents(protobufFull())
+    fatJarContents(protobufLite())
     fatJarContents(commonDependency("com.google.code.findbugs", "jsr305"))
     fatJarContents(libs.vavr)
     fatJarContents(commonDependency("org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm")) { isTransitive = false }

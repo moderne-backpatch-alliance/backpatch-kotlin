@@ -142,4 +142,21 @@ class BackpatchCveRegressionTests {
             )
         }
     }
+
+    @Test
+    fun testCve202122569ProtobufUnknownFieldSetIsNotShipped() {
+        assertNoClassNamed("org.jetbrains.kotlin.protobuf.UnknownFieldSet")
+    }
+
+    @Test
+    fun testCve20223509ProtobufTextFormatIsNotShipped() {
+        assertNoClassNamed("org.jetbrains.kotlin.protobuf.MessageReflection\$BuilderAdapter")
+        assertNoClassNamed("org.jetbrains.kotlin.protobuf.TextFormat")
+    }
+
+    private fun assertNoClassNamed(name: String) = withCompilerClassLoader { cl ->
+        // The lite runtime, which the compiler parses metadata with, has to be there for the absence to mean anything
+        cl.loadClass("org.jetbrains.kotlin.protobuf.GeneratedMessageLite")
+        assertThrows(ClassNotFoundException::class.java) { cl.loadClass(name) }
+    }
 }
