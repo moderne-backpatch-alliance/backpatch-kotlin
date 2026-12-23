@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.5.0.1-backpatch-00002
+release: 2.5.0.1-backpatch-00003
 baseline: v2.5.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-118042
@@ -25,12 +25,68 @@ fixes:
     basis: original
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00002 (backpatch-kotlin@af5ccb02a). Affects you if your code, or a compiler plugin you use, calls classes in `org.jetbrains.kotlin.protobuf` from the Kotlin compiler jar. The jar now holds JetBrains' own smaller Protobuf runtime, without the class that CVE-2021-22569 is in. That removes 195 classes the compiler does not use, among them `TextFormat`, `DynamicMessage`, `Descriptors`, `GeneratedMessage` and `UnknownFieldSet`. Code that uses one of them fails with a `NoClassDefFoundError`. Add your own Protobuf dependency and use its classes instead. The Protobuf classes the compiler itself uses are unchanged.
+    note: Carried from 2.5.0.1-backpatch-00002; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00002 (backpatch-kotlin@af5ccb02a). Affects you if your code, or a compiler plugin you use, calls classes in `org.jetbrains.kotlin.protobuf` from the Kotlin compiler jar. The jar now holds JetBrains' own smaller Protobuf runtime, without the class that CVE-2021-22569 is in. That removes 195 classes the compiler does not use, among them `TextFormat`, `DynamicMessage`, `Descriptors`, `GeneratedMessage` and `UnknownFieldSet`. Code that uses one of them fails with a `NoClassDefFoundError`. Add your own Protobuf dependency and use its classes instead. The Protobuf classes the compiler itself uses are unchanged.
+  - cve: CVE-2025-12183
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-12183
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2025-66566
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-66566
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106449
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106449
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106450
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106450
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106451
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106451
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106452
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106452
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106453
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106453
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
 tests:
-  commit: af5ccb02a59bddb474c8473df2b488abdef1f48c
+  commit: 11144927007d21d4dd4113bda597596719cb45fa
   command: ./gradlew :kotlin-compiler-embeddable:assemble :kotlin-compiler-embeddable:test --no-daemon --no-build-cache -Pkotlin.build.proguard=true -Pkotlin.build.jar.compression=true -PdeployVersion=2.5.0 -Pbuild.number=2.5.0
   runtime: Azul Zulu (Java 21), Gradle wrapper of the repository, macOS aarch64
-  report: kotlin-compiler-embeddable-2.5.0.1-backpatch-00002-tests.zip
-  report_sha256: 0104d5bd7b233d74eca55bc449425e209d6e8e8bbd05bbd46ac88a82f110342c
+  report: kotlin-compiler-embeddable-2.5.0.1-backpatch-00003-tests.zip
+  report_sha256: bcfb70c7aa92d08333d0692d072bd05a8c986c72af12d7ea20178e691f67e08d
   result: pass
-  note: "4 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. CVE-2021-22569's tests were not run without the fix: not built again without the fix; the CVE's test was run on the jars instead: it fails on Central's kotlin-compiler-embeddable 2.5.0 and passes on the jar with the fix."
+  note: "11 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. CVE-2025-12183's tests were not run without the fix: not built again without the fix; the CVE's test was run on the jars instead: it fails on Central's kotlin-compiler-embeddable 2.5.0 and passes on the jar with the fix."
