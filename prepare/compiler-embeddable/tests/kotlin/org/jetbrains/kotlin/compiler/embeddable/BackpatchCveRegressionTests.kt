@@ -1,7 +1,7 @@
 package org.jetbrains.kotlin.compiler.embeddable
 
 import com.sun.management.ThreadMXBean
-import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -14,6 +14,7 @@ import java.io.ObjectOutputStream
 import java.io.ObjectStreamClass
 import java.lang.management.ManagementFactory
 import java.net.URLClassLoader
+import java.util.concurrent.atomic.AtomicInteger
 
 class BackpatchCveRegressionTests {
 
@@ -24,31 +25,35 @@ class BackpatchCveRegressionTests {
         URLClassLoader(urls, null).use(block)
     }
 
-    private data class CollidingComparable(val id: Int) : Comparable<CollidingComparable> {
+    private class Colliding(val id: Int, val comparisons: AtomicInteger) : Comparable<Colliding> {
         override fun hashCode(): Int = 42
-        override fun compareTo(other: CollidingComparable): Int = id.compareTo(other.id)
+        override fun equals(other: Any?): Boolean {
+            comparisons.incrementAndGet()
+            return other is Colliding && id == other.id
+        }
+
+        override fun compareTo(other: Colliding): Int {
+            comparisons.incrementAndGet()
+            return id.compareTo(other.id)
+        }
     }
 
     @Test
     fun testCve2026118042GuavaLinkedHashMultimapHashFloodingProtection() {
         withCompilerClassLoader { cl ->
             val multimapClass = cl.loadClass("org.jetbrains.kotlin.com.google.common.collect.LinkedHashMultimap")
-            val createMethod = multimapClass.getMethod("create").apply { isAccessible = true }
-            val putMethod = multimapClass.getMethod("put", Any::class.java, Any::class.java).apply { isAccessible = true }
-            val getMethod = multimapClass.getMethod("get", Any::class.java).apply { isAccessible = true }
+            val multimap = multimapClass.getMethod("create").invoke(null)
+            val put = multimapClass.getMethod("put", Any::class.java, Any::class.java).apply { isAccessible = true }
+            val size = multimapClass.getMethod("size").apply { isAccessible = true }
 
-            val multimap = createMethod.invoke(null)
-            for (i in 0 until 512) {
-                putMethod.invoke(multimap, "k", CollidingComparable(i))
+            val comparisons = AtomicInteger()
+            val count = 2000
+            for (i in 0 until count) {
+                put.invoke(multimap, "k", Colliding(i, comparisons))
             }
-
-            val wrappedSet = getMethod.invoke(multimap, "k")
-            val backingSet = wrappedSet.javaClass.superclass.getDeclaredField("delegate").apply { isAccessible = true }.get(wrappedSet)
-            val delegateOrNull = backingSet.javaClass.getDeclaredMethod("delegateOrNull").apply { isAccessible = true }
-            assertNotNull(
-                delegateOrNull.invoke(backingSet),
-                "LinkedHashMultimap.ValueSet should convert to a hash-flooding-resistant delegate on heavy collisions"
-            )
+            assertEquals(count, size.invoke(multimap))
+            // Comparing each value with all earlier ones takes about two million comparisons
+            assertTrue(comparisons.get() < 200_000, "Adding $count colliding values took $comparisons comparisons")
         }
     }
 
