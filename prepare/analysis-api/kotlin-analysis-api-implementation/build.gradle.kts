@@ -43,7 +43,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.core)
     implementation(libs.antlr.runtime)
 
-    embedded(protobufFull())
+    embedded(protobufLite())
 }
 
 analysisApiArtifact {

@@ -15,5 +15,5 @@ dependencies {
 val embeddedDependencies = CompilerModules.kotlinJpsPluginEmbeddedDependencies
 publishProjectJars(
     embeddedDependencies + listOf(":jps:jps-plugin", ":jps:jps-common"),
-    libraryDependencies = listOf(protobufFull())
+    libraryDependencies = listOf(protobufLite())
 )

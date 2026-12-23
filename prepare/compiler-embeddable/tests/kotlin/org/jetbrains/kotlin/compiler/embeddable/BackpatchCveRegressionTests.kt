@@ -84,4 +84,15 @@ class BackpatchCveRegressionTests {
             assertTrue(allocated < 16 * 1024 * 1024, "Reading a set of one element allocated $allocated bytes")
         }
     }
+
+    @Test
+    fun testCve202122569ProtobufUnknownFieldSetIsNotShipped() {
+        assertNoClassNamed("org.jetbrains.kotlin.protobuf.UnknownFieldSet")
+    }
+
+    private fun assertNoClassNamed(name: String) = withCompilerClassLoader { cl ->
+        // The lite runtime, which the compiler parses metadata with, has to be there for the absence to mean anything
+        cl.loadClass("org.jetbrains.kotlin.protobuf.GeneratedMessageLite")
+        assertThrows(ClassNotFoundException::class.java) { cl.loadClass(name) }
+    }
 }
