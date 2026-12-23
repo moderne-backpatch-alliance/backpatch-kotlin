@@ -1,15 +1,18 @@
 package org.jetbrains.kotlin.compiler.embeddable
 
+import com.sun.management.ThreadMXBean
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
-import java.io.DataOutputStream
 import java.io.File
+import java.io.IOException
 import java.io.ObjectInputStream
+import java.io.ObjectOutputStream
 import java.io.ObjectStreamClass
-import java.io.ObjectStreamConstants
+import java.lang.management.ManagementFactory
 import java.net.URLClassLoader
 
 class BackpatchCveRegressionTests {
@@ -53,35 +56,27 @@ class BackpatchCveRegressionTests {
     fun testCve2026102554GuavaCompactHashSetDeserializationBound() {
         withCompilerClassLoader { cl ->
             val setClass = cl.loadClass("org.jetbrains.kotlin.com.google.common.collect.CompactHashSet")
-            val createMethod = setClass.getDeclaredMethod("create").apply { isAccessible = true }
-            val sample = createMethod.invoke(null)
-            val desc = ObjectStreamClass.lookup(sample.javaClass)
+            val set = setClass.getDeclaredMethod("create").apply { isAccessible = true }.invoke(null)
+            @Suppress("UNCHECKED_CAST")
+            (set as MutableSet<Any>).add(1)
+            val serialized = ByteArrayOutputStream()
+            ObjectOutputStream(serialized).use { it.writeObject(set) }
 
-            val baos = ByteArrayOutputStream()
-            val dos = DataOutputStream(baos)
-            dos.writeShort(ObjectStreamConstants.STREAM_MAGIC.toInt())
-            dos.writeShort(ObjectStreamConstants.STREAM_VERSION.toInt())
-            dos.writeByte(ObjectStreamConstants.TC_OBJECT.toInt())
-            dos.writeByte(ObjectStreamConstants.TC_CLASSDESC.toInt())
-            dos.writeUTF(setClass.name)
-            dos.writeLong(desc.serialVersionUID)
-            dos.writeByte((ObjectStreamConstants.SC_SERIALIZABLE.toInt() or ObjectStreamConstants.SC_WRITE_METHOD.toInt()))
-            dos.writeShort(0)
-            dos.writeByte(ObjectStreamConstants.TC_ENDBLOCKDATA.toInt())
-            dos.writeByte(ObjectStreamConstants.TC_NULL.toInt())
-            dos.writeByte(ObjectStreamConstants.TC_BLOCKDATA.toInt())
-            dos.writeByte(4)
-            dos.writeInt(100_000_000)
-            dos.writeByte(ObjectStreamConstants.TC_ENDBLOCKDATA.toInt())
-            dos.flush()
+            // As in Guava's CompactHashSetTest.testDeserializeWithHugeSize, the stream claims far more than its one element
+            val claimsHugeSize = object : ObjectInputStream(ByteArrayInputStream(serialized.toByteArray())) {
+                override fun resolveClass(desc: ObjectStreamClass): Class<*> = Class.forName(desc.name, false, cl)
 
-            val ois = object : ObjectInputStream(ByteArrayInputStream(baos.toByteArray())) {
-                override fun resolveClass(desc: ObjectStreamClass): Class<*> =
-                    cl.loadClass(desc.name)
+                override fun readInt(): Int {
+                    super.readInt()
+                    return 4_000_000
+                }
             }
-            assertThrows(Exception::class.java) {
-                ois.readObject()
-            }
+            // Guava's test waits for an OutOfMemoryError, which ends this test process or, with a large heap, never comes
+            val threads = ManagementFactory.getThreadMXBean() as ThreadMXBean
+            val before = threads.getThreadAllocatedBytes(Thread.currentThread().id)
+            assertThrows(IOException::class.java) { claimsHugeSize.readObject() }
+            val allocated = threads.getThreadAllocatedBytes(Thread.currentThread().id) - before
+            assertTrue(allocated < 16 * 1024 * 1024, "Reading a set of one element allocated $allocated bytes")
         }
     }
 }
