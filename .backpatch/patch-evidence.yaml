@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.5.0.1-backpatch-00003
+release: 2.5.0.1-backpatch-00004
 baseline: v2.5.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-118042
@@ -10,7 +10,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: Carried from 2.5.0.1-backpatch-00001; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00001 (backpatch-kotlin@78a69f7f5..f7a9c012a).
+    note: Carried from 2.5.0.1-backpatch-00001; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00001 (backpatch-kotlin@78a69f7f5..f7a9c012a).
   - cve: CVE-2026-102554
     upstream_fix_url: https://github.com/JetBrains/kotlin/commit/02922ca4591764bea5dcbf83b0f311d6784ad34e
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-102554
@@ -18,14 +18,14 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: Carried from 2.5.0.1-backpatch-00001; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00001 (backpatch-kotlin@78a69f7f5..f7a9c012a).
+    note: Carried from 2.5.0.1-backpatch-00001; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00001 (backpatch-kotlin@78a69f7f5..f7a9c012a).
   - cve: CVE-2021-22569
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2021-22569
     patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/commit/af5ccb02a
     basis: original
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: Carried from 2.5.0.1-backpatch-00002; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00002 (backpatch-kotlin@af5ccb02a). Affects you if your code, or a compiler plugin you use, calls classes in `org.jetbrains.kotlin.protobuf` from the Kotlin compiler jar. The jar now holds JetBrains' own smaller Protobuf runtime, without the class that CVE-2021-22569 is in. That removes 195 classes the compiler does not use, among them `TextFormat`, `DynamicMessage`, `Descriptors`, `GeneratedMessage` and `UnknownFieldSet`. Code that uses one of them fails with a `NoClassDefFoundError`. Add your own Protobuf dependency and use its classes instead. The Protobuf classes the compiler itself uses are unchanged.
+    note: Carried from 2.5.0.1-backpatch-00002; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00002 (backpatch-kotlin@af5ccb02a). Affects you if your code, or a compiler plugin you use, calls classes in `org.jetbrains.kotlin.protobuf` from the Kotlin compiler jar. The jar now holds JetBrains' own smaller Protobuf runtime, without the class that CVE-2021-22569 is in. That removes 195 classes the compiler does not use, among them `TextFormat`, `DynamicMessage`, `Descriptors`, `GeneratedMessage` and `UnknownFieldSet`. Code that uses one of them fails with a `NoClassDefFoundError`. Add your own Protobuf dependency and use its classes instead. The Protobuf classes the compiler itself uses are unchanged.
   - cve: CVE-2025-12183
     upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-12183
@@ -33,7 +33,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+    note: Carried from 2.5.0.1-backpatch-00003; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
   - cve: CVE-2025-66566
     upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-66566
@@ -41,7 +41,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+    note: Carried from 2.5.0.1-backpatch-00003; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
   - cve: CVE-2026-106449
     upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106449
@@ -49,7 +49,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+    note: Carried from 2.5.0.1-backpatch-00003; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
   - cve: CVE-2026-106450
     upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106450
@@ -57,7 +57,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+    note: Carried from 2.5.0.1-backpatch-00003; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
   - cve: CVE-2026-106451
     upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106451
@@ -65,7 +65,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+    note: Carried from 2.5.0.1-backpatch-00003; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
   - cve: CVE-2026-106452
     upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106452
@@ -73,7 +73,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+    note: Carried from 2.5.0.1-backpatch-00003; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
   - cve: CVE-2026-106453
     upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106453
@@ -81,12 +81,132 @@ fixes:
     basis: adapted
     artifacts:
       - org.jetbrains.kotlin:kotlin-compiler-embeddable
-    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+    note: Carried from 2.5.0.1-backpatch-00003; a superseded fix, ported onto 2.5.0 at 2.5.0.1-backpatch-00003 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-118042
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/02922ca4591764bea5dcbf83b0f311d6784ad34e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118042
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/78a69f7f5~1...f7a9c012a
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-build-tools-impl
+      - org.jetbrains.kotlin:kotlin-gradle-plugin
+      - org.jetbrains.kotlin:kotlin-main-kts
+      - org.jetbrains.kotlin:kotlin-scripting-dependencies-maven-all
+      - org.jetbrains.kotlin:kotlin-jps-plugin
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@78a69f7f5..f7a9c012a).
+  - cve: CVE-2026-102554
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/02922ca4591764bea5dcbf83b0f311d6784ad34e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-102554
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/78a69f7f5~1...f7a9c012a
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-build-tools-impl
+      - org.jetbrains.kotlin:kotlin-gradle-plugin
+      - org.jetbrains.kotlin:kotlin-main-kts
+      - org.jetbrains.kotlin:kotlin-scripting-dependencies-maven-all
+      - org.jetbrains.kotlin:kotlin-jps-plugin
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@78a69f7f5..f7a9c012a).
+  - cve: CVE-2021-22569
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2021-22569
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/commit/af5ccb02a
+    basis: original
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-analysis-api-implementation
+      - org.jetbrains.kotlin:kotlin-jps-plugin
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@af5ccb02a). Affects you if your code, or a compiler plugin you use, calls classes in `org.jetbrains.kotlin.protobuf` from one of Kotlin's compiler, analysis API or JPS plugin jars. These jars now hold JetBrains' own smaller Protobuf runtime, without the class that CVE-2021-22569 is in. That removes 195 classes the compiler does not use, among them `TextFormat`, `DynamicMessage`, `Descriptors`, `GeneratedMessage` and `UnknownFieldSet`. Code that uses one of them fails with a `NoClassDefFoundError`. Add your own Protobuf dependency and use its classes instead. The Protobuf classes the compiler itself uses are unchanged.
+  - cve: CVE-2025-12183
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-12183
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2025-66566
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-66566
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106449
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106449
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106450
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106450
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106451
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106451
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106452
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106452
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@d35a29757..111449270).
+  - cve: CVE-2026-106453
+    upstream_fix_url: https://github.com/JetBrains/kotlin/commit/3777a7a920d3f2abdef214471131dea5e9031124
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106453
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kotlin/compare/d35a29757~1...111449270
+    basis: adapted
+    artifacts:
+      - org.jetbrains.kotlin:kotlin-compiler
+      - org.jetbrains.kotlin:kotlin-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-native-compiler-embeddable
+      - org.jetbrains.kotlin:kotlin-analysis-api-intellij-implementation-components
+    note: New in this release; ported onto 2.5.0; fixed at 2.5.0.1-backpatch-00004 (backpatch-kotlin@d35a29757..111449270).
 tests:
-  commit: 11144927007d21d4dd4113bda597596719cb45fa
-  command: ./gradlew :kotlin-compiler-embeddable:assemble :kotlin-compiler-embeddable:test --no-daemon --no-build-cache -Pkotlin.build.proguard=true -Pkotlin.build.jar.compression=true -PdeployVersion=2.5.0 -Pbuild.number=2.5.0
-  runtime: Azul Zulu (Java 21), Gradle wrapper of the repository, macOS aarch64
-  report: kotlin-compiler-embeddable-2.5.0.1-backpatch-00003-tests.zip
-  report_sha256: bcfb70c7aa92d08333d0692d072bd05a8c986c72af12d7ea20178e691f67e08d
+  commit: 044356200c18afdff50a1d8c4d8bfbd3c03f2ad3
+  command: ./gradlew :kotlin-compiler-embeddable:test nativeCompilerTest nativeCompilerUnitTest wasmJsBoxTest wasmWasiBoxTest wasmIcTest wasmMiscTest :compiler:fastJarFSLongTests --continue --no-daemon --no-configuration-cache -Pkotlin.native.enabled=true -Pkotlin.build.proguard=true -PdeployVersion=2.5.0 -Pbuild.number=2.5.0
+  runtime: Java 21, Gradle wrapper of the repository, Linux x86_64
+  report: kotlin-compiler-embeddable-2.5.0.1-backpatch-00004-tests.zip
+  report_sha256: 8784fcf5e294206bb4d8fccb6338e0e922b63947fa6937eaeeeb5aacf1659341
   result: pass
-  note: "11 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. CVE-2025-12183's tests were not run without the fix: not built again without the fix; the CVE's test was run on the jars instead: it fails on Central's kotlin-compiler-embeddable 2.5.0 and passes on the jar with the fix."
+  note: "The source is the one released as 2.5.0.1-backpatch-00003, with no new commit. 191 modules join the line at this release, so it ships the fixes of 00001, 00002 and 00003 together: the source already had all three. The report holds 36542 tests on Linux x86_64, 2503 of them skipped by Kotlin's own suites, 0 failed: the compiler jar's own tests, Kotlin/Native's compiler tests, the WebAssembly tests and the long-running jar file system tests. Two local changes were in place for the run: the version is 2.5.0, as in JetBrains' release, and test groups that Kotlin runs only on its build servers were switched on. Each group was a run of its own. Kotlin's groups also ran without the fixes, on JetBrains' 2.5.0 with the same two changes; no test in them fails only with the fixes. Each CVE's own test fails on JetBrains' kotlin-compiler-embeddable 2.5.0 and passes with the fix."
